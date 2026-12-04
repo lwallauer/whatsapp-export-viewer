@@ -1,0 +1,11 @@
+# Sistema / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Nunca versionar conversas reais (dados pessoais)
+*.zip
+_chat.txt
+WhatsApp Chat*
+Conversa do WhatsApp*

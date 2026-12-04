@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visualizador de exportação do WhatsApp™ | Informático Floripa</title>
+    <link rel="icon" type="image/png" href="assets/logo.png">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/vendor/jszip.min.js"></script>
+</head>
+
+<body>
+
+    <section class="hero-section" aria-label="Envio de conversa do WhatsApp">
+        <div class="hero-header-green">
+            <h1 class="hero-title">Veja e explore suas conversas do WhatsApp&trade; </h1>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-inner">
+                <p class="hero-subtitle">Faça o upload da sua conversa exportada do WhatsApp e visualize, pesquise e
+                    contabilize mensagens e mídias instantaneamente. Tudo processado localmente no seu navegador para
+                    total
+                    privacidade.</p>
+
+                <p class="mobile-tip" style="display: none;">💡 <strong>Dica Mobile:</strong> Se seus arquivos estiverem
+                    na Nuvem (Drive, iCloud, etc), baixe-os para o celular antes de abrir.</p>
+
+                <div class="hero-actions">
+                    <input class="visually-hidden" type="file" id="fileInput" accept=".zip,.txt">
+                    <label class="upload-button" for="fileInput">Enviar arquivo de bate-papo (.txt ou .zip)</label>
+                </div>
+
+                <div class="hero-notes">
+                    <p>Suporta arquivos .txt, .zip, .jpg, .webp e outras mídias exportadas do WhatsApp (até 5 GB)</p>
+                    <p>100% Privado: Todo o processamento ocorre no seu navegador.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="chat-header">
+        <div class="header-left">
+            <!-- O botão Novo Arquivo fica aqui, logo após a info da marca -->
+            <img src="assets/logo.png" alt="Logo IF" class="brand-logo">
+            <div class="brand-info">
+                <span class="brand-name">Informático Floripa</span>
+                <span class="brand-status">Visualizador de Conversas Pro V1.0</span>
+            </div>
+        </div>
+        <div class="search-bar">
+            <svg class="search-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.35-4.35"></path>
+            </svg>
+            <input type="text" class="search-input" id="searchInput" placeholder="Pesquisar na conversa...">
+            <div class="search-counter hidden" id="searchCounter">0 resultados</div>
+        </div>
+        <div class="header-menu">
+            <button type="button" id="btnNovoArquivo" class="btn-novo-arquivo" title="Novo arquivo"
+                aria-label="Carregar novo arquivo">
+                <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                </svg>
+                <span>Novo Arquivo</span>
+            </button>
+            <button type="button" class="header-link" id="privacyToggle" title="Privacidade">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Privacidade</span>
+            </button>
+            <button type="button" class="header-link" id="pdfButton" title="Gerar PDF">
+                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                    <polyline points="10 9 9 9 8 9" />
+                </svg>
+                <span>Gerar PDF</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="privacy-modal" id="privacyModal" aria-hidden="true">
+        <div class="privacy-dialog" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+            <div class="privacy-dialog-header">
+                <div>
+                    <h2 id="privacyTitle">Política de Privacidade</h2>
+                    <p>Visualizador de exportação do WhatsApp™</p>
+                </div>
+                <button type="button" class="privacy-close" id="privacyClose"
+                    aria-label="Fechar política de privacidade">&times;</button>
+            </div>
+            <div class="privacy-dialog-body">
+                <p class="privacy-intro">Levamos a sua privacidade a sério. Este aviso resume, de forma clara e
+                    objetiva, como o Visualizador de exportação do WhatsApp™ lida com informações quando você utiliza
+                    esta aplicação web, em observância aos princípios da Lei Geral de Proteção de Dados Pessoais (Lei nº
+                    13.709/2018 – LGPD).</p>
+
+                <div class="privacy-card">
+                    <h3>1. Finalidade de uso</h3>
+                    <p>O aplicativo existe para permitir a leitura e a visualização local de arquivos de exportação de
+                        conversas do WhatsApp enviados voluntariamente pelo próprio usuário.</p>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>2. Como ocorre o processamento</h3>
+                    <ul>
+                        <li>O conteúdo do arquivo de conversa e das imagens selecionadas é processado localmente no
+                            navegador do usuário.</li>
+                        <li>O conteúdo das conversas não é enviado, armazenado em servidor da aplicação nem
+                            compartilhado com terceiros pelo Visualizador.</li>
+                        <li>O processamento ocorre apenas para exibição da conversa, conforme a finalidade informada ao
+                            usuário.</li>
+                    </ul>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>3. Coleta de dados pessoais</h3>
+                    <p>O Visualizador não foi projetado para coletar, cadastrar ou formar banco de dados com o conteúdo
+                        das conversas importadas. Os arquivos são lidos localmente para viabilizar a visualização e
+                        permanecem sob controle do próprio usuário no seu dispositivo e navegador.</p>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>4. Cookies e rastreamento</h3>
+                    <p>Esta versão do Visualizador não utiliza cookies próprios para perfilhamento, publicidade
+                        comportamental ou rastreamento do conteúdo das conversas carregadas na ferramenta.</p>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>5. Armazenamento e retenção</h3>
+                    <ul>
+                        <li>Os dados processados para exibição permanecem apenas no contexto da sessão local do
+                            navegador.</li>
+                        <li>O conteúdo carregado pelo usuário deixa de ficar disponível na aplicação ao recarregar a
+                            página ou encerrar a aba, salvo se o próprio navegador mantiver dados temporários
+                            necessários ao funcionamento técnico da sessão.</li>
+                        <li>Não há retenção intencional do conteúdo da conversa em banco de dados da aplicação.</li>
+                    </ul>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>6. Segurança</h3>
+                    <ul>
+                        <li>A lógica principal de leitura e renderização é executada no lado do cliente, com JavaScript.
+                        </li>
+                        <li>O objetivo técnico do projeto é minimizar a circulação desnecessária do conteúdo das
+                            conversas.</li>
+                        <li>Recomendamos que o uso seja feito em dispositivo confiável e ambiente seguro, especialmente
+                            quando houver dados pessoais de terceiros no arquivo importado.</li>
+                    </ul>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>7. Direitos do titular</h3>
+                    <p>Nos termos da LGPD, titulares de dados pessoais possuem direitos como confirmação de tratamento,
+                        acesso, correção, eliminação, portabilidade e informação sobre compartilhamento, quando
+                        aplicáveis. Como esta aplicação foi estruturada para não manter base própria com o conteúdo das
+                        conversas importadas, tais solicitações tendem a ser limitadas ao tratamento eventualmente
+                        realizado fora do processamento local da ferramenta.</p>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>8. Crianças e adolescentes</h3>
+                    <p>O serviço não é direcionado intencionalmente a crianças e adolescentes para envio de dados
+                        pessoais sem supervisão. Caso você seja responsável legal, recomendamos acompanhamento no uso da
+                        ferramenta quando houver conteúdo envolvendo menores de idade.</p>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>9. Atualizações desta política</h3>
+                    <p>Esta Política de Privacidade poderá ser atualizada a qualquer tempo para refletir melhorias do
+                        projeto, ajustes operacionais e exigências legais ou regulatórias aplicáveis.</p>
+                    <p>Última atualização em: 26/04/2026.</p>
+                </div>
+
+                <div class="privacy-card">
+                    <h3>10. Contato</h3>
+                    <p>Se houver dúvidas sobre este aviso de privacidade ou sobre o funcionamento da ferramenta, utilize
+                        os canais oficiais do Informático Floripa divulgados neste site.</p>
+                </div>
+
+                <div class="privacy-note">Este texto tem finalidade informativa e foi redigido com base em boas práticas
+                    de transparência e minimização de dados previstas na LGPD. Se o projeto passar a coletar métricas,
+                    autenticação, analytics, formulários ou armazenamento em nuvem, este aviso deverá ser revisado para
+                    refletir a operação real.</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="chat-window">
+        <div class="container">
+            <div id="chat"></div>
+        </div>
+    </div>
+
+    <div class="footer">
+        &copy;2026 | Desenvolvido com 💚 por <a href="https://www.facebook.com/informatico.floripa"
+            target="_blank">@informatico.floripa</a>
+    </div>
+
+    <button type="button" class="donation-fab" id="donateFab" aria-label="Apoie este projeto">☕</button>
+
+    <div class="donation-modal" id="donateModal" aria-hidden="true">
+        <div class="donation-dialog" role="dialog" aria-modal="true" aria-labelledby="donateTitle">
+            <div class="donation-dialog-header">
+                <h2 id="donateTitle">Apoie este Projeto ☕</h2>
+                <button type="button" class="donation-close" id="donateClose"
+                    aria-label="Fechar doação">&times;</button>
+            </div>
+            <div class="donation-dialog-body">
+                <p>Se esta ferramenta foi útil para você, considere fazer uma doação para apoiar o desenvolvimento e
+                    manutenção do projeto Informático Floripa.</p>
+
+                <div class="pix-card">
+                    <div class="pix-row">
+                        <div class="pix-label">Chave PIX</div>
+                        <div class="pix-value-wrapper">
+                            <div class="pix-value" id="pixValue">48988310764</div>
+                            <button class="copy-pix-btn" id="copyPixBtn" title="Copiar chave PIX" type="button">
+                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="white"
+                                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="5" y="5" width="12" height="14" rx="3" ry="3" fill="white" opacity="0.18">
+                                    </rect>
+                                    <rect x="7.5" y="6.5" width="9" height="11" rx="2" ry="2"></rect>
+                                    <path d="M10 9.5h4" stroke="white" stroke-width="1.5"></path>
+                                    <path d="M10 12h4" stroke="white" stroke-width="1.5"></path>
+                                    <path d="M10 14.5h3" stroke="white" stroke-width="1.5"></path>
+                                    <path d="M14.5 6.5V9" stroke="white" stroke-width="1.5"></path>
+                                    <path d="M13 6.5h1.5v2" stroke="white" stroke-width="1.5"></path>
+                                </svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="pix-meta"><strong>Tipo:</strong> Celular</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+
+</html>
